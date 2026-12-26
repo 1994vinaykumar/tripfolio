@@ -1,0 +1,12 @@
+.DS_Store
+*.trip.json
+*.log
+node_modules/
+.env*
+
+# Generated standalone build is distributed through GitHub Releases.
+/docs/Tripfolio.html
+*.zip
+*.sqlite*
+*.pem
+*.key

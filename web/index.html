@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://thumb.wikimedia.org https://upload.wikimedia.org https://api.openverse.org; connect-src 'self' blob: data: https://en.wikipedia.org https://commons.wikimedia.org https://api.openverse.org https://thumb.wikimedia.org https://upload.wikimedia.org; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Tripfolio · Itinerary studio</title><link rel="stylesheet" href="style.css">
+<script src="lib/pdf-lib.min.js" defer></script><script src="lib/fontkit.umd.min.js" defer></script><script type="module" src="app.mjs"></script>
+</head>
+<body>
+<header><div class="brand"><svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true"><rect width="36" height="36" fill="#103e39" rx="10"/><circle cx="18" cy="15" r="7" fill="#ffb27f"/><path stroke="#103e39" stroke-width="4" d="M6 21h24"/><path stroke="white" stroke-linecap="round" stroke-width="1.5" d="M7 20h22M11 24h14M15 28h6"/></svg>Tripfolio</div>
+<span id="saved" role="status"></span>
+<div class="actions"><button id="new">+ New trip</button><button id="open">Open</button><button id="copy">Save copy</button></div>
+<button class="solid" id="download"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M10 1v12m-5-5 5 5 5-5M2 13v5h16v-5"/></svg>Download PDF</button>
+</header>
+<div id="switch"><button class="active">Edit trip</button><button>PDF preview</button></div>
+<div id="error" role="alert" hidden></div>
+<main>
+<section id="editor"><nav><button>Trip</button><button>Days</button><button>Pricing</button><button>Agency</button></nav>
+<div id="panel"></div>
+<footer>Drafts stay in this browser. Save a copy to reuse a trip or move it to another device. <button id="sample">Load Goa example</button><p>Tripfolio v1.0.0 · <a href="https://github.com/1994vinaykumar/tripfolio/tree/v1.0.0" target="_blank" rel="noopener noreferrer">Source code</a> · <a href="https://github.com/1994vinaykumar/tripfolio/blob/v1.0.0/LICENSE" target="_blank" rel="noopener noreferrer">AGPL-3.0</a></p></footer>
+</section>
+<section id="preview"><div class="bar"><span id="section">PDF preview</span><div><button id="back" aria-label="Previous page">←</button><span id="count"></span><button id="next" aria-label="Next page">→</button></div><button id="zoom" aria-label="Toggle larger preview">Zoom +</button></div>
+<div id="stage"><canvas aria-label="PDF page"></canvas></div></section>
+</main>
+<dialog id="picker"><div class="row"><h2>Choose a photo</h2><button id="close">Close ×</button></div>
+<form id="search"><input type="search" id="query" placeholder="Try Goa, Kerala or Phuket" required maxlength="90" aria-label="Photo search"><button class="solid">Search online</button></form>
+<div class="row"><button id="all">Starter photos</button><button id="upload">↑ Upload photo</button></div>
+<p>Online search sends only the search phrase to Wikimedia or Openverse. Check the original licence and subject rights before commercial use. Linked credits appear in your PDF.</p>
+<div id="results" aria-live="polite"></div></dialog>
+<input hidden type="file" id="image" accept="image/png,image/jpeg,image/webp">
+<input hidden type="file" id="file" accept=".json">
+</body></html>
